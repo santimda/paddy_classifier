@@ -1,0 +1,11 @@
+torch
+torchvision
+fastai
+fastcore
+timm
+pandas
+numpy
+Pillow
+scikit-learn
+gradio
+huggingface_hub
