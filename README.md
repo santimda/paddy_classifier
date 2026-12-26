@@ -17,6 +17,8 @@ a Gradio app on Hugging Face Spaces.
 - The 200-image CPU smoke test exported `outputs/model.pkl`
 - Smoke-test validation errors: disease `0.9500`, variety `0.7750`
 - `predict.py` successfully loaded the export and returned both targets
+- `smoke_test.py` passed with 400 images and 2 fine-tuning cycles in 56.7 seconds
+- Smoke-test validation loss improved from `21.1506` to `3.7566`
 
 ## Training options
 
@@ -32,6 +34,15 @@ Run `python train.py --help` for the full list. The important options are:
 
 The dataloader batch size is `64`, matching the original tutorial notebook's fastai
 default.
+
+Run the training-quality smoke test with:
+
+```bash
+mamba run -n fastai_deploy python smoke_test.py
+```
+
+It requires the final validation loss to be lower than the initial loss, exports the
+model, and checks prediction loading.
 
 ## Next steps
 

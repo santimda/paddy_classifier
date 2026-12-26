@@ -79,6 +79,11 @@ The script documents every command-line flag in `train.py --help`. A future Kagg
 notebook will clone or pull the repository, run the script on the attached dataset and GPU,
 export `/kaggle/working/model.pkl`, and perform a prediction check.
 
+`smoke_test.py` also runs a deterministic 400-image CPU check with two fine-tuning cycles.
+It requires the final validation loss to improve, then verifies export and prediction loading.
+The current run passed in 56.7 seconds: validation loss improved from 21.1506 to 3.7566,
+with final disease error 0.4000 and variety error 0.4750.
+
 ## Step 2: Make a plan
 
 Propose a plan before writing code, covering:
