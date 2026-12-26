@@ -19,6 +19,7 @@ a Gradio app on Hugging Face Spaces.
 - `predict.py` successfully loaded the export and returned both targets
 - `smoke_test.py` passed with 400 images and 2 fine-tuning cycles in 56.7 seconds
 - Smoke-test validation loss improved from `21.1506` to `3.7566`
+- `kaggle_training.ipynb` is ready to clone the repository, train on Kaggle, and check inference
 
 ## Training options
 
@@ -48,5 +49,5 @@ model, and checks prediction loading.
 
 1. Train the first full model on Kaggle with a GPU.
 2. Record the disease and variety validation errors.
-3. Add a separate Kaggle runner notebook that imports the scripts.
+3. Download the resulting `model.pkl`.
 4. Deploy the model with Gradio on Hugging Face Spaces.

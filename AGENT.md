@@ -84,6 +84,11 @@ It requires the final validation loss to improve, then verifies export and predi
 The current run passed in 56.7 seconds: validation loss improved from 21.1506 to 3.7566,
 with final disease error 0.4000 and variety error 0.4750.
 
+`kaggle_training.ipynb` is the separate Kaggle runner. It clones or pulls
+`https://github.com/santimda/paddy_classifier`, checks the attached dataset and GPU, runs
+the full five-cycle training command, verifies `/kaggle/working/model.pkl`, and runs a
+post-training prediction check.
+
 ## Step 2: Make a plan
 
 Propose a plan before writing code, covering:
