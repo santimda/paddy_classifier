@@ -1,11 +1,9 @@
 torch
 torchvision
-fastai
+fastai==2.8.12
 fastcore
-timm
+timm==1.0.30
 pandas
 numpy
 Pillow
 scikit-learn
-gradio
-huggingface_hub

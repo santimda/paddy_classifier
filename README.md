@@ -1,6 +1,19 @@
+---
+title: Paddy Disease and Variety Classifier
+emoji: "🌾"
+colorFrom: green
+colorTo: blue
+sdk: gradio
+sdk_version: 6.33.0
+app_file: app.py
+short_description: Predict rice leaf disease and plant variety
+python_version: "3.12"
+startup_duration_timeout: 30m
+---
+
 # Paddy Classifier
 
-Status: Kaggle training complete; Hugging Face deployment not started.
+Status: Kaggle training and Hugging Face deployment complete.
 
 This project will train a multi-target image classifier for the Paddy Doctor dataset.
 It will predict rice-leaf disease and plant variety, then expose the model through
@@ -22,6 +35,7 @@ a Gradio app on Hugging Face Spaces.
 - `kaggle_training.ipynb` is ready to clone the repository, train on Kaggle, and check inference
 - The 10-cycle Kaggle model achieved 4.04% disease error and 1.30% variety error
 - The downloaded Kaggle model is approximately 192.6 MB
+- The live demo is available at https://huggingface.co/spaces/santimda/paddy_classifier
 
 ## Training options
 

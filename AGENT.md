@@ -98,6 +98,12 @@ validation dataloaders and adds `Normalize.from_stats(*imagenet_stats)` after th
 transforms. This is needed for the reconstructed dataloaders; the training learner's
 normalization is applied automatically by `vision_learner`.
 
+The Hugging Face Space at `santimda/paddy_classifier` is running on ZeroGPU. Its app loads
+the trusted exported learner with a Python 3.13-to-3.12 pathlib pickle compatibility shim,
+then performs CPU inference with direct PIL/torchvision preprocessing. Ten random local
+validation images were checked after this refactor: disease and variety top-1 were both
+10/10. The live Space API returned both prediction outputs successfully.
+
 ## Step 2: Make a plan
 
 Propose a plan before writing code, covering:
