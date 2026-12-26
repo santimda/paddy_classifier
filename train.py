@@ -30,13 +30,34 @@ DEFAULT_ARCH = "convnext_small_in22k"
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-dir", type=Path, default=None)
-    parser.add_argument("--out-dir", type=Path, default=None)
-    parser.add_argument("--arch", default=DEFAULT_ARCH)
-    parser.add_argument("--epochs", type=int, default=5)
-    parser.add_argument("--img-size", type=int, default=128)
-    parser.add_argument("--subset", type=int, default=None, metavar="N")
-    parser.add_argument("--cpu", action="store_true")
+    parser.add_argument(
+        "--data-dir", type=Path, default=None,
+        help="dataset root containing train.csv and train_images/",
+    )
+    parser.add_argument(
+        "--out-dir", type=Path, default=None,
+        help="writable directory where model.pkl is exported",
+    )
+    parser.add_argument(
+        "--arch", default=DEFAULT_ARCH,
+        help="fastai/timm model architecture (default: %(default)s)",
+    )
+    parser.add_argument(
+        "--epochs", type=int, default=5,
+        help="number of fine-tuning cycles (default: %(default)s)",
+    )
+    parser.add_argument(
+        "--img-size", type=int, default=128,
+        help="square image size used by the transforms (default: %(default)s)",
+    )
+    parser.add_argument(
+        "--subset", type=int, default=None, metavar="N",
+        help="use exactly N images before the train/validation split",
+    )
+    parser.add_argument(
+        "--cpu", action="store_true",
+        help="force CPU training and disable half precision",
+    )
     return parser.parse_args()
 
 
@@ -85,7 +106,7 @@ def build_dataloaders(data_dir: Path, img_size: int, subset: int | None):
         item_tfms=Resize(img_size),
         batch_tfms=aug_transforms(size=img_size, min_scale=0.75),
     )
-    dls = block.dataloaders(image_files, bs=16, num_workers=0)
+    dls = block.dataloaders(image_files, bs=64, num_workers=0)
     print(f"Disease vocab: {dls.vocab[0]}")
     print(f"Variety vocab: {dls.vocab[1]}")
     return dls

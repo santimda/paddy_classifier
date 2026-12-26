@@ -15,8 +15,23 @@ a Gradio app on Hugging Face Spaces.
 - The full training dataset is downloaded locally under `data/`
 - `fastkaggle` will be excluded from the production script
 - The 200-image CPU smoke test exported `outputs/model.pkl`
-- Smoke-test validation errors: disease `0.6000`, variety `0.5500`
+- Smoke-test validation errors: disease `0.9500`, variety `0.7750`
 - `predict.py` successfully loaded the export and returned both targets
+
+## Training options
+
+Run `python train.py --help` for the full list. The important options are:
+
+- `--data-dir`: dataset root containing `train.csv` and `train_images/`
+- `--out-dir`: writable directory for `model.pkl`
+- `--arch`: fastai/timm architecture, default `convnext_small_in22k`
+- `--epochs`: number of fine-tuning cycles, default `5`
+- `--img-size`: square transform size, default `128`
+- `--subset N`: use exactly N images before splitting
+- `--cpu`: force CPU training and disable half precision
+
+The dataloader batch size is `64`, matching the original tutorial notebook's fastai
+default.
 
 ## Next steps
 

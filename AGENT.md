@@ -70,9 +70,14 @@ not used. The downloaded data is in the standard layout under `data/` and is ign
 
 The required smoke test completed in `fastai_deploy` with
 `python train.py --subset 200 --epochs 1 --cpu`. It exported `outputs/model.pkl`, reported a
-disease validation error of 0.6000 and a variety validation error of 0.5500, and
+disease validation error of 0.9500 and a variety validation error of 0.7750, and
 `predict.py` loaded the export and returned predictions for both targets. These metrics are
 only pipeline checks from a tiny subset and one epoch, not model-quality results.
+
+The training dataloader uses batch size 64, matching the original notebook's fastai default.
+The script documents every command-line flag in `train.py --help`. A future Kaggle runner
+notebook will clone or pull the repository, run the script on the attached dataset and GPU,
+export `/kaggle/working/model.pkl`, and perform a prediction check.
 
 ## Step 2: Make a plan
 
