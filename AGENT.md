@@ -68,8 +68,8 @@ The initial scripts are now in place: `train.py`, `predict.py`, `app.py` and
 `requirements.txt`. The original notebook and checkpoint remain untouched. `fastkaggle` is
 not used. The downloaded data is in the standard layout under `data/` and is ignored by git.
 
-The required smoke test completed in `fastai_deploy` with
-`python train.py --subset 200 --epochs 1 --cpu`. It exported `outputs/model.pkl`, reported a
+The initial 200-image smoke test completed in `fastai_deploy` with
+`python train.py --subset 200 --epochs 1 --cpu`. It reported a
 disease validation error of 0.9500 and a variety validation error of 0.7750, and
 `predict.py` loaded the export and returned predictions for both targets. These metrics are
 only pipeline checks from a tiny subset and one epoch, not model-quality results.
@@ -84,10 +84,19 @@ It requires the final validation loss to improve, then verifies export and predi
 The current run passed in 56.7 seconds: validation loss improved from 21.1506 to 3.7566,
 with final disease error 0.4000 and variety error 0.4750.
 
+The smoke test exports `outputs/smoke_model.pkl` so it cannot overwrite a full trained
+model at `outputs/model.pkl`.
+
 `kaggle_training.ipynb` is the separate Kaggle runner. It clones or pulls
 `https://github.com/santimda/paddy_classifier`, checks the attached dataset and GPU, runs
-the full five-cycle training command, verifies `/kaggle/working/model.pkl`, and runs a
+the full ten-cycle training command, verifies `/kaggle/working/model.pkl`, and runs a
 post-training prediction check.
+
+The completed 10-cycle Kaggle run reported disease error 0.0404 and variety error 0.0130.
+For validation analysis after loading the exported learner, the notebook rebuilds the
+validation dataloaders and adds `Normalize.from_stats(*imagenet_stats)` after the batch
+transforms. This is needed for the reconstructed dataloaders; the training learner's
+normalization is applied automatically by `vision_learner`.
 
 ## Step 2: Make a plan
 

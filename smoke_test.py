@@ -41,7 +41,7 @@ def main() -> None:
 
     output_dir = Path("outputs")
     output_dir.mkdir(parents=True, exist_ok=True)
-    model_path = output_dir / "model.pkl"
+    model_path = output_dir / "smoke_model.pkl"
     learn.export(model_path)
     image = next(Path("data/train_images").glob("*/*.jpg"))
     disease, variety = predict_image(image, model_path, top_k=3)
