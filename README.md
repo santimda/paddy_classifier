@@ -1,16 +1,3 @@
----
-title: Paddy Disease and Variety Classifier
-emoji: "🌾"
-colorFrom: green
-colorTo: blue
-sdk: gradio
-sdk_version: 6.33.0
-app_file: app.py
-short_description: Predict rice leaf disease and plant variety
-python_version: "3.12"
-startup_duration_timeout: 30m
----
-
 # Paddy Classifier
 
 Status: Kaggle training and Hugging Face deployment complete.
@@ -73,6 +60,10 @@ followed by `blast` versus `downy_mildew`. Variety errors are concentrated in
 
 The production model is kept separately from smoke-test outputs and should be uploaded
 as `model.pkl` beside `app.py` when creating the Hugging Face Space.
+
+The Space examples are disease-labeled images selected randomly from Google Images,
+not from the training dataset. Their predictions are illustrative and can differ from
+the reference filenames because of domain differences.
 
 ## Next steps
 

@@ -17,9 +17,12 @@ ASSETS_DIR = Path(__file__).with_name("assets")
 EXAMPLES = [
     [str(ASSETS_DIR / "bacterial_leaf_blight.png")],
     [str(ASSETS_DIR / "bacterial_leaf_streak.png")],
-    [str(ASSETS_DIR / "blast.png")],
+    [str(ASSETS_DIR / "bacterial_panicle_blight.jpg")],
+    [str(ASSETS_DIR / "blast.jpg")],
     [str(ASSETS_DIR / "brown_spot.png")],
+    [str(ASSETS_DIR / "dead_heart.png")],
     [str(ASSETS_DIR / "hispa.png")],
+    [str(ASSETS_DIR / "normal.jpeg")],
     [str(ASSETS_DIR / "tungro.png")],
 ]
 
@@ -58,8 +61,8 @@ with gr.Blocks(title="Paddy Disease and Variety Classifier") as demo:
 
         Upload a rice leaf image to predict its **disease** and **plant variety**.
         The example images have known disease labels, but their varieties are unknown.
-        They come from an external paper rather than the training dataset, so their
-        predictions can differ from their reference labels.
+        The examples were selected randomly from Google Images rather than the training
+        dataset, so their predictions can differ from their reference labels.
         """
     )
 
