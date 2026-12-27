@@ -62,11 +62,11 @@ The local smoke check reported: Python 3.13.18, torch 2.15.0+cu132, torchvision 
 fastai 2.8.12, fastcore 2.2.44 and timm 1.0.32. CUDA is not available on the local machine,
 so local training remains CPU-only. `pip check` reported no broken requirements.
 
-### Script conversion result
+### Project Status
 
-The initial scripts are now in place: `train.py`, `predict.py`, `app.py` and
-`requirements.txt`. The original notebook and checkpoint remain untouched. `fastkaggle` is
-not used. The downloaded data is in the standard layout under `data/` and is ignored by git.
+The scripts are in place: `train.py`, `predict.py`, `app.py`, `smoke_test.py` and
+`requirements.txt`. The original tutorial notebook and checkpoint remain untouched. The
+downloaded data is in the standard layout under `data/` and is ignored by git.
 
 The initial 200-image smoke test completed in `fastai_deploy` with
 `python train.py --subset 200 --epochs 1 --cpu`. It reported a
@@ -75,9 +75,9 @@ disease validation error of 0.9500 and a variety validation error of 0.7750, and
 only pipeline checks from a tiny subset and one epoch, not model-quality results.
 
 The training dataloader uses batch size 64, matching the original notebook's fastai default.
-The script documents every command-line flag in `train.py --help`. A future Kaggle runner
-notebook will clone or pull the repository, run the script on the attached dataset and GPU,
-export `/kaggle/working/model.pkl`, and perform a prediction check.
+The script documents every command-line flag in `train.py --help`. The Kaggle runner clones
+or pulls the repository, runs the script on the attached dataset and GPU, exports
+`/kaggle/working/model.pkl`, and performs a prediction check.
 
 `smoke_test.py` also runs a deterministic 400-image CPU check with two fine-tuning cycles.
 It requires the final validation loss to improve, then verifies export and prediction loading.
@@ -103,6 +103,9 @@ the trusted exported learner with a Python 3.13-to-3.12 pathlib pickle compatibi
 then performs CPU inference with direct PIL/torchvision preprocessing. Ten random local
 validation images were checked after this refactor: disease and variety top-1 were both
 10/10. The live Space API returned both prediction outputs successfully.
+
+The Space includes nine disease-labeled example images selected randomly from Google Images.
+Their predictions are illustrative because those images are outside the training distribution.
 
 ## Step 2: Make a plan
 
@@ -192,4 +195,4 @@ searches.
 - The Kaggle run produces `model.pkl` with a disease error rate of about 5-10% and a
   reported variety error rate.
 - `predict.py` and the Hugging Face Space return disease and variety for a test image.
-- `README.md` explains in under 20 lines how to reproduce it.
+- `README.md` explains the training setup, results, smoke test, Kaggle workflow, and deployed demo.
